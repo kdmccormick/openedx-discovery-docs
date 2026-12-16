@@ -22,10 +22,13 @@ Most docs were written by an AI agent (Claude) working with @kdmccormick, and ea
 
 * [Course and program certificates: documentation map](docs/certificates-documentation-map.md):
   a link-only survey of existing learner, educator, operator and developer docs and ADRs for
-  certificates, with the gaps found.
+  certificates, with the gaps found, including the absence of any author, operator or support
+  docs on revoking and reinstating.
 * [How LMS course certificates work](docs/course-certificates-implementation.md): data model,
-  statuses, Studio configuration, rendering, issuance triggers, revocation, events and course
-  export. Notes what is read live at render time and what is stored.
+  statuses, Studio configuration, rendering templates and the five ways to customize them, how
+  course modes gate issuance and styling, issuance triggers, manual and automatic revocation,
+  reinstatement, events, course export and import, and the minimum setup to see one issued.
+  Notes what is read live at render time and what is stored.
 * [Course passing signals, persisted grades, and program certificates](docs/course-passing-signals-and-grades.md):
   which signals and events fire on grade recalculation, what triggers recalculation, what
   `PersistentCourseGrade` stores, and where a signal-only consumer misses changes.

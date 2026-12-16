@@ -1,6 +1,6 @@
 # Course and program certificates: documentation map
 
-* **Discovered:** 2026-10-01
+* **Discovered:** 2026-10-01, with gaps added on 2026-12-16
 * **Checked against:** docs.openedx.org `d69857d440`, openedx-platform `872a112306`, credentials `bc8952fdc2` (not recorded at the time; the commits given are the tips of the default branches on the discovery date)
 * **Written by:** Claude; the model version was not recorded at the time. Edited for publication by Claude Fable 5.2 on 2026-12-16.
 
@@ -141,3 +141,27 @@ Based on the docs alone, the lineage looks like **four** generations, not three:
   at all — the one operator page defers entirely to the credentials repo.
 - Credentials app-level ADRs are not wired into the Sphinx toctree (only `docs/decisions/*`
   is globbed), so several ADRs are GitHub-only.
+
+Added 2026-12-16, from a search of the docs.openedx.org source at `a8cd0ea9` for invalidation,
+exceptions, regeneration and revocation. No page for course authors, operators or support staff
+covers any of these:
+
+- Invalidating a certificate from the instructor dashboard, and re-validating one.
+- Certificate exceptions (the allowlist). It appears only in certificates ADR 001 and in the
+  Lilac release notes.
+- Regenerating a certificate for one learner.
+- What happens to a certificate when a learner's grade drops below passing.
+- The support tools, including course reset.
+- Why a learner's certificate link might stop working.
+- That a course needs a non-audit course mode before it can issue certificates, and that an
+  honor certificate does not show signature images.
+
+The nearest pages are
+[Manage Course Certificates](https://docs.openedx.org/en/latest/educators/how-tos/set_up_course/manage_certificates.html),
+which covers create, preview, activate and deactivate, and
+[Manage Learner Grades](https://docs.openedx.org/en/latest/educators/how-tos/data/manage_learner_grades.html),
+which covers changing grades and does not mention certificates. Revocation is described only for
+developers: in certificates ADR 004, in the flow diagrams under
+[`certificates/docs/diagrams`](https://github.com/openedx/openedx-platform/tree/master/lms/djangoapps/certificates/docs/diagrams),
+and in the `edx.certificate.revoked` entry of the
+[student event types reference](https://docs.openedx.org/en/latest/developers/references/internal_data_formats/tracking_logs/student_event_types.html).
